@@ -1,0 +1,31 @@
+
+{% block content %}
+<div class="admin-container">
+    <div class="admin-header">
+        <h1>Управление статьями</h1>
+        <a href="{% url 'article_create' %}" class="btn btn-primary">Создать статью</a>
+    </div>
+
+    <div class="articles-list">
+        {% for article in articles %}
+        <div class="article-item">
+            <div class="article-info">
+                <h3>{{ article.title }}</h3>
+                <p>Тип: {{ article.get_article_type_display }}</p>
+                <p>Автор: {{ article.author.get_full_name }}</p>
+                <p>Создано: {{ article.created_at|date:"d.m.Y H:i" }}</p>
+                <span class="status-badge {% if article.is_published %}published{% else %}draft{% endif %}">
+                    {{ article.is_published|yesno:"Опубликовано,Черновик" }}
+                </span>
+            </div>
+            <div class="article-actions">
+                <a href="{% url 'article_edit' article.id %}" class="btn btn-outline">Редактировать</a>
+                <a href="{% url 'article_delete' article.id %}" class="btn btn-danger">Удалить</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>Статьи не найдены</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

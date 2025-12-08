@@ -1,0 +1,453 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #fff;
+    background-color: #000;
+}
+
+/* ===== PRACTICE SECTION ===== */
+.practice-section {
+    background: #000;
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.practice-section .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+.practice-section .section-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.practice-section .section-description {
+    font-size: 20px;
+    color: #ccc;
+    max-width: 768px;
+    margin: 0 auto;
+}
+
+/* ===== PRACTICE CONTAINER ===== */
+.practice-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* ===== CHESS CONTAINER ===== */
+.chess-container {
+    background: #111;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.board-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.board-status {
+    background: #ffd700;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ===== CHESS BOARD ===== */
+.chess-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0;
+    aspect-ratio: 1;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.chess-square {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.chess-square.white {
+    background-color: #f0d9b5;
+}
+
+.chess-square.black {
+    background-color: #b58863;
+}
+
+.chess-square.highlight {
+    background-color: rgba(106, 170, 100, 0.5);
+}
+
+.chess-square.valid-move::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.chess-square.selected {
+    background-color: rgba(255, 215, 0, 0.6);
+}
+
+.piece {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.piece.black {
+    color: #000;
+}
+
+.piece.white {
+    color: #fff;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== BOARD CONTROLS ===== */
+.board-controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.board-controls .btn {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    flex: 1;
+    justify-content: center;
+}
+
+.board-controls .btn-primary {
+    background: #ffd700;
+    color: #000;
+}
+
+.board-controls .btn-primary:hover {
+    background: #ffed4e;
+}
+
+.board-controls .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.board-controls .btn-outline:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* ===== TASKS CONTAINER ===== */
+.tasks-container {
+    background: #111;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.tasks-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.level-badge {
+    background: #ffd700;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.progress-bar {
+    flex-grow: 1;
+    height: 10px;
+    background: #333;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #ffd700;
+    width: 45%;
+    border-radius: 5px;
+    transition: width 0.5s ease;
+}
+
+/* ===== TASK LIST ===== */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.task-item {
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: #1a1a1a;
+}
+
+.task-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+    border-color: #ffd700;
+}
+
+.task-item.active {
+    background: rgba(255, 215, 0, 0.1);
+    border-color: #ffd700;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.task-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.task-difficulty {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.task-difficulty.easy {
+    background: rgba(106, 170, 100, 0.2);
+    color: #6aaa64;
+}
+
+.task-difficulty.medium {
+    background: rgba(240, 180, 50, 0.2);
+    color: #f0b432;
+}
+
+.task-difficulty.hard {
+    background: rgba(204, 80, 80, 0.2);
+    color: #cc5050;
+}
+
+.task-description {
+    font-size: 15px;
+    color: #aaa;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.task-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+    color: #999;
+}
+
+.task-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.task-status {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.task-status.completed {
+    background: #6aaa64;
+}
+
+.task-status.active {
+    background: #ffd700;
+}
+
+.task-status.pending {
+    background: #ccc;
+}
+
+.task-content {
+    background: #222;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.task-hint {
+    background: rgba(255, 215, 0, 0.1);
+    border-left: 4px solid #ffd700;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 0 4px 4px 0;
+    display: none;
+}
+
+.task-hint.show {
+    display: block;
+}
+
+.task-hint h4 {
+    margin-bottom: 8px;
+    color: #ffd700;
+}
+
+.task-hint p {
+    color: #ccc;
+    line-height: 1.5;
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .practice-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .practice-section {
+        padding: 60px 20px;
+    }
+
+    .practice-section .section-title {
+        font-size: 2.5rem;
+    }
+
+    .practice-section .section-description {
+        font-size: 18px;
+    }
+
+    .board-controls {
+        flex-direction: column;
+    }
+
+    .tasks-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .progress-container {
+        width: 100%;
+    }
+
+    .board-title, .tasks-title {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .practice-section {
+        padding: 40px 15px;
+    }
+
+    .practice-section .section-title {
+        font-size: 2rem;
+    }
+
+    .practice-section .section-description {
+        font-size: 16px;
+    }
+
+    .chess-container,
+    .tasks-container {
+        padding: 20px;
+    }
+
+    .task-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .task-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Fisher{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/shop.css' %}">
+{% endblock %}
+
+{% block content %}
+    <section class="shop">
+        <div class="shop-container">
+            <div class="section-header">
+                <h2 class="section-title">Магазин фирменной продукции</h2>
+                <p class="section-description">Худи, рюкзаки и другие товары с символикой клуба</p>
+            </div>
+            
+            <div class="categories">
+                <div class="categories-container">
+                    <button class="category-btn active">Все товары</button>
+                    <button class="category-btn">Одежда</button>
+                    <button class="category-btn">Аксессуары</button>
+                    <button class="category-btn">Сувениры</button>
+                </div>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EХуди Fischer Chess Club%3C/text%3E%3C/svg%3E" alt="Худи">
+                        <div class="price-tag">89.99 BYN</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Худи "ФИШЕР"</h3>
+                        <p class="product-description">Теплое худи с логотипом клуба и шахматными фигурами</p>
+                        <a href="#" class="btn-buy">Купить</a>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EРюкзак Chess Master%3C/text%3E%3C/svg%3E" alt="Рюкзак">
+                        <div class="price-tag">129.99 BYN</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Рюкзак "Шахматный мастер"</h3>
+                        <p class="product-description">Стильный рюкзак для шахматных принадлежностей и ноутбука</p>
+                        <a href="#" class="btn-buy">Купить</a>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EФутболка Fischer%3C/text%3E%3C/svg%3E" alt="Футболка">
+                        <div class="price-tag">49.99 BYN</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Футболка "ФИШЕР"</h3>
+                        <p class="product-description">Хлопковая футболка с логотипом клуба и шахматной символикой</p>
+                        <a href="#" class="btn-buy">Купить</a>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EКружка Chess King%3C/text%3E%3C/svg%3E" alt="Кружка">
+                        <div class="price-tag">24.99 BYN</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Кружка "Шахматный король"</h3>
+                        <p class="product-description">Керамическая кружка с золотой символикой клуба</p>
+                        <a href="#" class="btn-buy">Купить</a>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EБейсболка Chess Pro%3C/text%3E%3C/svg%3E" alt="Бейсболка">
+                        <div class="price-tag">34.99 BYN</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Бейсболка "Chess Pro"</h3>
+                        <p class="product-description">Стильная бейсболка с вышитым логотипом клуба</p>
+                        <a href="#" class="btn-buy">Купить</a>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EДорожные шахматы%3C/text%3E%3C/svg%3E" alt="Шахматы">
+                        <div class="price-tag">149.99 BYN</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Дорожные шахматы</h3>
+                        <p class="product-description">Компактные магнитные шахматы для путешествий</p>
+                        <a href="#" class="btn-buy">Купить</a>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EЧасы Chess Time%3C/text%3E%3C/svg%3E" alt="Часы">
+                        <div class="price-tag">199.99 BYN</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Наручные часы "Chess Time"</h3>
+                        <p class="product-description">Элегантные часы с шахматной тематикой</p>
+                        <a href="#" class="btn-buy">Купить</a>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EКнига Chess Strategy%3C/text%3E%3C/svg%3E" alt="Книга">
+                        <div class="price-tag">39.99 BYN</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Книга "Стратегия шахмат"</h3>
+                        <p class="product-description">Авторское издание с подписью гроссмейстера</p>
+                        <a href="#" class="btn-buy">Купить</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'main/js/shop.js' %}" defer></script>
+{% endblock %}

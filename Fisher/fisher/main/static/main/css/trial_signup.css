@@ -1,0 +1,139 @@
+/* main/css/trial_signup.css */
+/* Базовые переменные бренда */
+:root {
+  --primary: #ffd700;
+  --primary-hover: #ffed4e;
+  --bg: #000;
+  --bg-2: #111;
+  --border: #333;
+  --text: #fff;
+  --text-muted: #ccc;
+}
+
+/* Сброс */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Хедер — совпадает с тем, что на сайте */
+.header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 1000;
+}
+.header-container {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  display: flex; justify-content: space-between; align-items: center; height: 64px;
+}
+.logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.logo img { width: 40px; height: 40px; object-fit: contain; }
+.logo-text h1 { font-size: 20px; font-weight: 600; color: var(--text); }
+.logo-text p { font-size: 12px; color: #999; }
+.nav { display: flex; gap: 8px; }
+.nav a {
+  padding: 8px 12px; color: #ccc; text-decoration: none; font-size: 14px;
+  border-radius: 6px; transition: all .2s;
+}
+.nav a:hover { color: var(--primary); background: var(--border); }
+
+/* Контент формы */
+.signup {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+.signup-container {
+  width: 100%; max-width: 560px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+  padding: 32px;
+  position: relative;
+}
+.signup-container::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+  border-radius: 16px 16px 0 0;
+}
+
+.signup-title {
+  font-size: 24px; font-weight: 700; color: var(--primary);
+  margin-bottom: 8px;
+}
+.signup-subtitle {
+  font-size: 14px; color: var(--text-muted); margin-bottom: 24px;
+}
+
+/* Форма */
+.form {
+  display: grid; gap: 16px;
+}
+.form-row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label { font-size: 14px; color: var(--text-muted); }
+
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  background: #222;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 16px;
+  transition: border-color .15s;
+}
+.form-control:focus { outline: none; border-color: var(--primary); }
+
+/* Текстовая область */
+textarea.form-control { resize: vertical; min-height: 96px; }
+
+/* Подсказки/ошибки */
+.form-help { font-size: 12px; color: #999; }
+.form-error {
+  font-size: 13px; color: #ff6b6b; margin-top: -4px;
+}
+
+/* Кнопки */
+.actions { display: flex; gap: 12px; margin-top: 8px; }
+.btn {
+  padding: 12px 20px; border-radius: 6px; font-weight: 600; font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  cursor: pointer; transition: all .2s; border: none; text-decoration: none;
+}
+.btn-primary { background: var(--primary); color: #000; flex: 1; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-outline { background: transparent; color: var(--text); border: 2px solid var(--text); }
+.btn-outline:hover { background: var(--text); color: #000; }
+
+/* Футер — как на сайте */
+.footer { background: var(--bg); color: var(--text); border-top: 1px solid var(--border); }
+.footer-container { max-width: 1200px; margin: 0 auto; padding: 64px 20px; }
+.footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.footer-links a, .footer-legal a {
+  color: #999; text-decoration: none; transition: color .2s;
+}
+.footer-links a:hover, .footer-legal a:hover { color: var(--primary); }
+
+/* Адаптив */
+@media (max-width: 1024px) { .nav { display: none; } }
+@media (max-width: 768px) {
+  .signup-container { padding: 24px; }
+  .footer-content { grid-template-columns: 1fr; gap: 24px; }
+}

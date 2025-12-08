@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Fisher{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/account.css' %}">
+{% endblock %}
+
+{% block content %}
+    <!-- Сообщения -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+  <div class="account-section">
+    <div class="welcome-banner">
+        <h1>Добро пожаловать, <span id="userName">{{ user.first_name }} {{ user.last_name }}</span>!</h1>
+        <p>Мы рады видеть вас в шахматном клубе ФИШЕР</p>
+    </div>
+
+    {% if user.is_superuser %}
+        <!-- Интерфейс администратора -->
+        <div class="admin-panel">
+    <p class="admin-text">Вы вошли как администратор</p>
+    <a href="{% url 'admin:index' %}" class="btn-admin">
+        <i class="fas fa-tools"></i> Перейти в Django Admin
+    </a>
+        </div>
+      {% elif user.is_staff %}
+      <div class="staff-panel">
+          <p class="staff-text">Вы вошли как редактор<br>
+          Теперь вы можете изменять содержимое на сайте</p>
+      </div>
+    {% else %}
+        <!-- Интерфейс обычного пользователя -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Пройденные задания</h3>
+                <div class="stat-value">{{ user_stats.completed_tasks }}</div>
+                <div class="stat-description">из 50 доступных</div>
+            </div>
+            <div class="stat-card">
+                <h3>Уровень</h3>
+                <div class="stat-value">{{ user_stats.level }}</div>
+                <div class="stat-description">Ваш текущий уровень</div>
+            </div>
+            <div class="stat-card">
+                <h3>Посещения</h3>
+                <div class="stat-value">{{ user_stats.visits_count }}</div>
+                <div class="stat-description">за последний месяц</div>
+            </div>
+        </div>
+
+        <div class="actions-grid">
+            <div class="action-card" onclick="showLessonModal('online')">
+                <i class="fas fa-laptop"></i>
+                <h3>Записаться на онлайн занятие</h3>
+                <p>Индивидуальные уроки с тренером по видеосвязи</p>
+            </div>
+            <div class="action-card" onclick="showLessonModal('club')">
+                <i class="fas fa-chess-board"></i>
+                <h3>Записаться на занятие в клубе</h3>
+                <p>Очные занятия в нашем шахматном клубе</p>
+            </div>
+        </div>
+
+        <div class="account-settings">
+            <!-- форма настроек -->
+        </div>
+
+        {% if user_bookings %}
+        <div class="bookings-history">
+            <!-- история записей -->
+        </div>
+        {% endif %}
+    {% endif %}
+
+    <div class="logout-section">
+        <a href="{% url 'logout' %}" class="btn-logout">
+            <i class="fas fa-sign-out-alt"></i> Выйти из аккаунта
+        </a>
+    </div>
+</div>
+
+
+    <!-- Модальное окно записи -->
+    <div class="modal" id="lessonModal">
+        <div class="modal-content">
+            <h2 class="modal-title" id="modalTitle">Запись на занятие</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="book_lesson" value="true">
+                <input type="hidden" name="lesson_type" id="lessonTypeInput" value="">
+                <div class="form-group">
+                    <label for="lessonDate">Дата и время</label>
+                    <input type="datetime-local" id="lessonDate" name="date_time" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="lessonTrainer">Тренер</label>
+                    <select id="lessonTrainer" name="trainer" class="form-control" required>
+                        <option value="">Выберите тренера</option>
+                        <option value="Александр Петров">Александр Петров (GM, 2650 ELO)</option>
+                        <option value="Мария Сидорова">Мария Сидорова (IM, 2450 ELO)</option>
+                        <option value="Дмитрий Иванов">Дмитрий Иванов (FM, 2300 ELO)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="lessonTypeGroup">
+                    <label for="lessonFormat">Тип занятия</label>
+                    <select id="lessonFormat" name="lesson_format" class="form-control">
+                        <option value="individual">Индивидуальное</option>
+                        <option value="group">Групповое</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary">Записаться</button>
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% endblock %}
+
+    {% block extra_js %}<script src="{% static 'main/js/account.js' %}"></script>{% endblock %}

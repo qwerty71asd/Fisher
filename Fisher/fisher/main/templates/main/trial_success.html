@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Спасибо за запись!</title>
+    <link rel="stylesheet" href="{% static 'main/css/trial_success.css' %}">
+</head>
+<body>
+    <!-- Хедер -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo" onclick="location.href='{% url 'home' %}'">
+                <img src="{% static 'main/pictures/logoNoLabel.png' %}" alt="ФИШЕР">
+                <div class="logo-text">
+                    <h1>ФИШЕР</h1>
+                    <p>Шахматный клуб</p>
+                </div>
+    </header>
+
+    <!-- Контент -->
+    <main class="success">
+        <div class="success-card fade-in">
+            <div class="success-icon">✅</div>
+            <h2 class="success-title">Спасибо за запись!</h2>
+            <p class="success-text">Мы получили вашу заявку и скоро свяжемся с вами для подтверждения.</p>
+
+            <div class="success-info">
+                <b>Напоминание:</b> проверьте почту и телефон, чтобы не пропустить сообщение от нас.
+            </div>
+
+            <div class="actions">
+                <a href="{% url 'home' %}" class="btn btn-primary">Вернуться на главную</a>
+                <a href="{% url 'schedule' %}" class="btn btn-outline">Посмотреть расписание</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Fisher{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/exercises.css' %}">
+{% endblock %}
+
+
+{% block content %}
+    <section class="practice-section">
+        <div class="section-header">
+            <h2 class="section-title">Практические задания</h2>
+            <p class="section-description">
+                Совершенствуйте свои шахматные навыки, решая практические задачи. 
+                За каждое правильно выполненное задание вы получаете опыт и повышаете свой уровень.
+            </p>
+        </div>
+
+        <div class="practice-container">
+            <div class="chess-container">
+                <div class="board-header">
+                    <h3 class="board-title">Шахматная доска</h3>
+                    <div class="board-status">Ход белых</div>
+                </div>
+                
+                <div class="chess-board" id="chessBoard">
+                </div>
+                
+                <div class="board-controls">
+                    <button class="btn btn-outline" id="hintBtn">Подсказка</button>
+                    <button class="btn btn-outline" id="resetBtn">Сбросить</button>
+                    <button class="btn btn-primary" id="nextBtn">Следующее задание</button>
+                </div>
+                
+                <div class="task-hint" id="taskHint">
+                    <h4>Подсказка:</h4>
+                    <p id="hintText">Попробуйте найти матовую комбинацию за 1 ход. Обратите внимание на слабости в позиции черного короля.</p>
+                </div>
+            </div>
+            
+            <div class="tasks-container">
+                <div class="tasks-header">
+                    <h3 class="tasks-title">Задания</h3>
+                    <div class="progress-container">
+                        <div class="level-badge">Уровень: 3</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div id="progressText">45/100</div>
+                    </div>
+                </div>
+                
+                <div class="task-list" id="taskList">
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'main/js/exercises.js' %}"></script>{% endblock %}

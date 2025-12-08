@@ -1,0 +1,104 @@
+
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Fisher{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/schedule.css' %}">
+{% endblock %}
+
+{% block content %}
+    <section class="schedule">
+        <div class="schedule-container">
+            <div class="section-header">
+                <h2 class="section-title">Расписание занятий</h2>
+                <p class="section-description">Выберите тип занятий для просмотра расписания на неделю</p>
+
+                {% if user.is_staff %}
+                <div class="edit-controls">
+                    <button class="edit-btn" id="editModeBtn" onclick="toggleEditMode()">Редактировать расписание</button>
+                    <button class="add-btn hidden" id="addBtn" onclick="openAddModal()">+ Добавить занятие</button>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="schedule-type">
+                <button class="type-btn active" data-type="online">Онлайн занятия</button>
+                <button class="type-btn" data-type="offline">Занятия в клубе</button>
+            </div>
+
+            <div class="schedule-content">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>День недели</th>
+                            <th>Время</th>
+                            <th>Занятие</th>
+                            <th>Преподаватель</th>
+                            {% if user.is_staff %}
+                            <th class="hidden" id="actionsHeader">Действия</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody">
+                        <!-- Данные будут загружены через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно редактирования -->
+    {% if user.is_staff %}
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: #ffd700; margin-bottom: 20px; text-align: center;" id="modalTitle">Добавить занятие</h3>
+            <form id="scheduleForm">
+                {% csrf_token %}
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="editDay">День недели:</label>
+                    <select id="editDay" class="form-control">
+                        <option value="Понедельник">Понедельник</option>
+                        <option value="Вторник">Вторник</option>
+                        <option value="Среда">Среда</option>
+                        <option value="Четверг">Четверг</option>
+                        <option value="Пятница">Пятница</option>
+                        <option value="Суббота">Суббота</option>
+                        <option value="Воскресенье">Воскресенье</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editTime">Время:</label>
+                    <input type="text" id="editTime" class="form-control" placeholder="Например: 10:00-11:30">
+                </div>
+                <div class="form-group">
+                    <label for="editName">Название занятия:</label>
+                    <textarea id="editName" class="form-control" rows="4" style="resize: vertical;" placeholder="Введите название занятия"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editTrainer">Преподаватель:</label>
+                    <input type="text" id="editTrainer" class="form-control" placeholder="ФИО преподавателя">
+                </div>
+                <div class="form-group">
+                    <label for="editType">Тип занятия:</label>
+                    <select id="editType" class="form-control">
+                        <option value="online">Онлайн</option>
+                        <option value="offline">Офлайн</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="delete-btn hidden" id="deleteBtn" onclick="deleteScheduleItem()">Удалить</button>
+                    <button type="button" class="cancel-btn" onclick="closeModal()">Отмена</button>
+                    <button type="button" class="save-btn" onclick="saveScheduleItem()">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+{% endblock %}
+
+     {% block extra_js %}
+<script src="{% static 'main/js/schedule.js' %}" defer></script>
+{% endblock %}

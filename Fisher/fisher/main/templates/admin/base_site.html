@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'main/css/admin_custom.css' %}">
+{% endblock %}
+
+{% block branding %}
+  <div style="display: flex; align-items: center; gap: 12px;">
+    <img src="{% static 'main/pictures/logoNoLabel.png' %}" alt="ФИШЕР" style="height: 40px;">
+    <h1 id="site-name">
+      <a href="{% url 'admin:index' %}" style="color: white; text-decoration: none;">Админ-панель | ФИШЕР</a>
+    </h1>
+  </div>
+{% endblock %}

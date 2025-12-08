@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'main/pictures/apple-touch-icon.ico' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'main/pictures/icon32.ico' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'main/pictures/icon16.ico' %}">
+
+    <title>{% block title %}Fisher{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/base.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<header class="header">
+        <div class="header-container">
+            <div class="logo" onclick="location.href='{% url 'home' %}'">
+                <img src="{% static 'main/pictures/logoNoLabel.png' %}" alt="Логотип ФИШЕР">
+                <div class="logo-text">
+                    <h1>ФИШЕР</h1>
+                    <p>Шахматный клуб</p>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <a href="{% url 'home' %}#about">О нас</a>
+                <a href="{% url 'home' %}#classes">Занятия</a>
+                <a href="{% url 'home' %}#events">Мероприятия</a>
+                <a href="{% url 'shop' %}">Магазин</a>
+                <a href="{% url 'exercises' %}">Практические задания</a>
+                <a href="{% url 'schedule' %}">Расписание</a>
+                <a href="{% url 'account' %}">Личный кабинет</a>
+            </nav>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="{% url 'home' %}#about">О нас</a>
+            <a href="{% url 'home' %}#classes">Занятия</a>
+            <a href="{% url 'home' %}#events">Мероприятия</a>
+            <a href="{% url 'shop' %}">Магазин</a>
+            <a href="{% url 'exercises' %}">Практические задания</a>
+            <a href="{% url 'schedule' %}">Расписание</a>
+            <a href="#gallery">Галерея</a>
+            <a href="{% url 'account' %}" style="color: #ffd700; background: #333;">Личный кабинет</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer" id="contact" style="border-top: 1px solid #333;">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo" onclick="scrollToTop()">
+                        <img src="{% static 'main/pictures/logoNoLabel.png' %}" alt="Логотип ФИШЕР">
+                        <div class="footer-logo-text">
+                            <h3>ФИШЕР</h3>
+                            <p>Шахматный клуб</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Мы обучаем шахматам более 15 лет, готовим спортсменов всех уровней -
+                        от начинающих до кандидатов в мастера. Наш клуб - это место, где растут чемпионы.
+                    </p>
+                    <div class="social-links">
+                        <button class="social-btn">📘</button>
+                        <button class="social-btn">📷</button>
+                        <button class="social-btn">📺</button>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Быстрые ссылки</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}#about">О клубе</a></li>
+                        <li><a href="{% url 'schedule' %}">Расписание занятий</a></li>
+                        <li><a href="{% url 'home' %}#classes">Цены и абонементы</a></li>
+                        <li><a href="#gallery">Галерея</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <ul class="contact-info">
+                        <li class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div>
+                                <div>ул. Пушкина, 10</div>
+                                <div>Москва, 101000</div>
+                            </div>
+                        </li>
+                        <li class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                        </li>
+                        <li class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <a href="mailto:info@chessclub.ru">info@chessclub.ru</a>
+                        </li>
+                        <li class="contact-item">
+                            <span class="contact-icon">🕒</span>
+                            <div>
+                                <div>Пн-Пт: 16:00 - 22:00</div>
+                                <div>Сб-Вс: 10:00 - 20:00</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">© 2025 Шахматный клуб ФИШЕР. Все права защищены.</p>
+                <div class="footer-legal">
+                    <a href="#privacy">Политика конфиденциальности</a>
+                    <a href="#terms">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'main/js/base.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

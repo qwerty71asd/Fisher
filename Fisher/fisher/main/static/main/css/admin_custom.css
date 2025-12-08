@@ -1,0 +1,31 @@
+:root {
+    --primary-color: #ffd700;
+    --background-color: #000;
+    --text-color: #fff;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+#header {
+    background-color: var(--background-color);
+    border-bottom: 1px solid #333;
+}
+
+#header h1, #header a {
+    color: var(--primary-color);
+}
+
+.module caption {
+    background-color: #111;
+    color: var(--primary-color);
+}
+
+a {
+    color: var(--primary-color);
+}
+a:hover {
+    color: #ffed4e;
+}

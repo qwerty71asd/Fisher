@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Fisher{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/account.css' %}">
+<link rel="stylesheet" href="{% static 'main/css/account_auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- Сообщения об ошибках/успехе -->
+    {% if messages %}
+    <div class="messages-container" style="max-width: 400px; margin: 20px auto; padding: 0 20px;">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" style="background: {% if message.tags == 'error' %}#f8d7da{% else %}#d4edda{% endif %};
+                    color: {% if message.tags == 'error' %}#721c24{% else %}#155724{% endif %};
+                    padding: 12px; border-radius: 5px; margin-bottom: 10px;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h2>Вход в личный кабинет</h2>
+                <p>Введите ваши учетные данные</p>
+            </div>
+
+            <!-- Форма входа -->
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="username">Имя пользователя</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Введите ваш логин" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Введите ваш пароль" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти в кабинет</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Нет доступа? Обратитесь к администратору клуба</p>
+                <div class="admin-contact">
+                    <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@chessclub.ru</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+    {% block extra_js %}<script src="{% static 'main/js/account_auth.js' %}"></script>{% endblock %}

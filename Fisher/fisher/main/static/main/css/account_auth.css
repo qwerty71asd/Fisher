@@ -1,0 +1,183 @@
+/* Сброс и базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Шапка */
+.header {
+    background: #000;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.logo-text h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.logo-text p {
+    font-size: 12px;
+    color: #999;
+}
+
+.nav {
+    display: flex;
+    gap: 8px;
+}
+
+.nav a {
+    padding: 8px 12px;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.nav a:hover {
+    color: #ffd700;
+    background: #333;
+}
+
+/* Контейнер формы */
+.auth-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.auth-box {
+    background: #111;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+    border: 1px solid #333;
+}
+
+/* Заголовок формы */
+.auth-header h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #ffd700;
+}
+
+.auth-header p {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+/* Форма */
+.auth-form {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    background: #222;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #ffd700;
+}
+
+/* Кнопка */
+.btn {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    background: #ffd700;
+    color: #000;
+}
+
+.btn:hover {
+    background: #ffed4e;
+}
+
+/* Подвал формы */
+.auth-footer {
+    margin-top: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+}
+
+.admin-contact p {
+    margin: 4px 0;
+    color: #ccc;
+    font-size: 14px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .auth-box {
+        padding: 30px 20px;
+    }
+}
+.footer{
+        border-top: 1px solid #333;
+        }

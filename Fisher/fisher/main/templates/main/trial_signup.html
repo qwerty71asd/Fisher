@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Запись на пробное занятие</title>
+    <link rel="stylesheet" href="{% static 'main/css/trial_signup.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo" onclick="location.href='{% url 'home' %}'">
+                <img src="{% static 'main/pictures/logoNoLabel.png' %}" alt="ФИШЕР">
+                <div class="logo-text">
+                    <h1>ФИШЕР</h1>
+                    <p>Шахматный клуб</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="signup">
+        <div class="signup-container fade-in">
+            <h2 class="signup-title">Запись на пробное занятие</h2>
+            <p class="signup-subtitle">Оставьте свои данные, и мы свяжемся с вами для подтверждения</p>
+
+            <form method="POST" class="form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="id_full_name">ФИО</label>
+                    {{ form.full_name }}
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="id_phone">Телефон</label>
+                        {{ form.phone }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_email">Email</label>
+                        {{ form.email }}
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="id_preferred_date">Желаемая дата</label>
+                    {{ form.preferred_date }}
+                </div>
+                <div class="form-group">
+                    <label for="id_message">Комментарий</label>
+                    {{ form.message }}
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">Записаться</button>
+                    <a href="{% url 'home' %}" class="btn btn-outline">Вернуться на главную</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
