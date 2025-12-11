@@ -34,6 +34,8 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'main',
+    'ckeditor',
+    'payments',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -137,3 +139,4 @@ LANGUAGE_CODE = 'ru'
 USE_TZ = True
 TIME_ZONE = 'Europe/Minsk'
 USE_L10N = True
+

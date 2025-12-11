@@ -12,6 +12,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'payments',
     'ckeditor',
     'main',
 ]
@@ -44,10 +45,22 @@ SCHEDULE_DATA = {
             ]
         },
     ],
-    "offline": [ ]
+    "offline": []
 }
 
+STRIPE_PUBLIC_KEY = 'pk_test_ваш_публичный_ключ'  # получите на stripe.com
+STRIPE_SECRET_KEY = 'sk_test_ваш_секретный_ключ'  # получите на stripe.com
+STRIPE_CURRENCY = 'byn'  # белорусские рубли
 
+# Для локальной разработки
+STRIPE_TEST_PUBLIC_KEY = STRIPE_PUBLIC_KEY
+STRIPE_TEST_SECRET_KEY = STRIPE_SECRET_KEY
+
+# Если хотите принимать платежи в рублях
+STRIPE_CURRENCY = 'byn'
+
+
+# для корректного отображения времени записи в админке
 USE_TZ = True
 TIME_ZONE = 'Europe/Minsk'
 USE_L10N = True
