@@ -140,3 +140,13 @@ USE_TZ = True
 TIME_ZONE = 'Europe/Minsk'
 USE_L10N = True
 
+STRIPE_PUBLIC_KEY = 'mk_1SdYxNQz5QDq5aFaBLvH3Tep'  # получите на stripe.com
+STRIPE_SECRET_KEY = 'mk_1SdYxhQz5QDq5aFamQFGKkgO'  # получите на stripe.com
+STRIPE_CURRENCY = 'byn'  # белорусские рубли
+
+# Для локальной разработки
+STRIPE_TEST_PUBLIC_KEY = STRIPE_PUBLIC_KEY
+STRIPE_TEST_SECRET_KEY = STRIPE_SECRET_KEY
+
+# Если хотите принимать платежи в рублях
+STRIPE_CURRENCY = 'byn'

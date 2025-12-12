@@ -1,137 +1,430 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Fisher{% endblock %}
+{% block title %}Fisher - Магазин{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'main/css/shop.css' %}">
+<!-- Stripe Elements CSS -->
+<link rel="stylesheet" href="https://js.stripe.com/v3/elements-in-payments-1.0.0/elements-in-payments.css">
+<style>
+    /* Стили для модального окна */
+    .payment-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+    }
+    .modal-content {
+        background-color: white;
+        margin: 10% auto;
+        padding: 30px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        animation: modalFadeIn 0.3s;
+    }
+    @keyframes modalFadeIn {
+        from { opacity: 0; transform: translateY(-50px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .close-modal {
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #666;
+    }
+    .close-modal:hover {
+        color: #000;
+    }
+    .payment-form input, .payment-form .StripeElement {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+    .payment-form button {
+        width: 100%;
+        padding: 12px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+        transition: background 0.3s;
+    }
+    .payment-form button:hover {
+        background: #218838;
+    }
+    .payment-form button:disabled {
+        background: #cccccc;
+        cursor: not-allowed;
+    }
+    .test-card-info {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 15px 0;
+        font-family: monospace;
+        font-size: 14px;
+    }
+    .success-message {
+        display: none;
+        text-align: center;
+        color: #28a745;
+        font-size: 18px;
+        padding: 20px;
+    }
+    .error-message {
+        color: #dc3545;
+        font-size: 14px;
+        margin-top: 5px;
+        display: none;
+    }
+    #card-errors {
+        color: #dc3545;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
-    <section class="shop">
-        <div class="shop-container">
-            <div class="section-header">
-                <h2 class="section-title">Магазин фирменной продукции</h2>
-                <p class="section-description">Худи, рюкзаки и другие товары с символикой клуба</p>
+<section class="shop">
+    <div class="shop-container">
+        <div class="section-header">
+            <h2 class="section-title">Магазин фирменной продукции</h2>
+            <p class="section-description">Худи, рюкзаки и другие товары с символикой клуба</p>
+        </div>
+
+        <div class="categories">
+            <div class="categories-container">
+                <button class="category-btn active">Все товары</button>
+                <button class="category-btn">Одежда</button>
+                <button class="category-btn">Аксессуары</button>
+                <button class="category-btn">Сувениры</button>
             </div>
-            
-            <div class="categories">
-                <div class="categories-container">
-                    <button class="category-btn active">Все товары</button>
-                    <button class="category-btn">Одежда</button>
-                    <button class="category-btn">Аксессуары</button>
-                    <button class="category-btn">Сувениры</button>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 - Худи -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EХуди Fischer Chess Club%3C/text%3E%3C/svg%3E" alt="Худи">
+                    <div class="price-tag">89.99 BYN</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Худи "ФИШЕР"</h3>
+                    <p class="product-description">Теплое худи с логотипом клуба и шахматными фигурами</p>
+                    <button class="btn-buy" onclick="openPaymentModal('Худи ФИШЕР', 89.99)">Купить</button>
                 </div>
             </div>
 
-            <div class="products-grid">
-                <!-- Product 1 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EХуди Fischer Chess Club%3C/text%3E%3C/svg%3E" alt="Худи">
-                        <div class="price-tag">89.99 BYN</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Худи "ФИШЕР"</h3>
-                        <p class="product-description">Теплое худи с логотипом клуба и шахматными фигурами</p>
-                        <a href="#" class="btn-buy">Купить</a>
-                    </div>
+            <!-- Product 2 - Рюкзак -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EРюкзак Chess Master%3C/text%3E%3C/svg%3E" alt="Рюкзак">
+                    <div class="price-tag">129.99 BYN</div>
                 </div>
-                
-                <!-- Product 2 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EРюкзак Chess Master%3C/text%3E%3C/svg%3E" alt="Рюкзак">
-                        <div class="price-tag">129.99 BYN</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Рюкзак "Шахматный мастер"</h3>
-                        <p class="product-description">Стильный рюкзак для шахматных принадлежностей и ноутбука</p>
-                        <a href="#" class="btn-buy">Купить</a>
-                    </div>
-                </div>
-                
-                <!-- Product 3 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EФутболка Fischer%3C/text%3E%3C/svg%3E" alt="Футболка">
-                        <div class="price-tag">49.99 BYN</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Футболка "ФИШЕР"</h3>
-                        <p class="product-description">Хлопковая футболка с логотипом клуба и шахматной символикой</p>
-                        <a href="#" class="btn-buy">Купить</a>
-                    </div>
-                </div>
-                
-                <!-- Product 4 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EКружка Chess King%3C/text%3E%3C/svg%3E" alt="Кружка">
-                        <div class="price-tag">24.99 BYN</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Кружка "Шахматный король"</h3>
-                        <p class="product-description">Керамическая кружка с золотой символикой клуба</p>
-                        <a href="#" class="btn-buy">Купить</a>
-                    </div>
-                </div>
-                
-                <!-- Product 5 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EБейсболка Chess Pro%3C/text%3E%3C/svg%3E" alt="Бейсболка">
-                        <div class="price-tag">34.99 BYN</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Бейсболка "Chess Pro"</h3>
-                        <p class="product-description">Стильная бейсболка с вышитым логотипом клуба</p>
-                        <a href="#" class="btn-buy">Купить</a>
-                    </div>
-                </div>
-                
-                <!-- Product 6 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EДорожные шахматы%3C/text%3E%3C/svg%3E" alt="Шахматы">
-                        <div class="price-tag">149.99 BYN</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Дорожные шахматы</h3>
-                        <p class="product-description">Компактные магнитные шахматы для путешествий</p>
-                        <a href="#" class="btn-buy">Купить</a>
-                    </div>
-                </div>
-                
-                <!-- Product 7 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EЧасы Chess Time%3C/text%3E%3C/svg%3E" alt="Часы">
-                        <div class="price-tag">199.99 BYN</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Наручные часы "Chess Time"</h3>
-                        <p class="product-description">Элегантные часы с шахматной тематикой</p>
-                        <a href="#" class="btn-buy">Купить</a>
-                    </div>
-                </div>
-                
-                <!-- Product 8 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EКнига Chess Strategy%3C/text%3E%3C/svg%3E" alt="Книга">
-                        <div class="price-tag">39.99 BYN</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Книга "Стратегия шахмат"</h3>
-                        <p class="product-description">Авторское издание с подписью гроссмейстера</p>
-                        <a href="#" class="btn-buy">Купить</a>
-                    </div>
+                <div class="product-info">
+                    <h3 class="product-title">Рюкзак "Шахматный мастер"</h3>
+                    <p class="product-description">Стильный рюкзак для шахматных принадлежностей и ноутбука</p>
+                    <button class="btn-buy" onclick="openPaymentModal('Рюкзак Шахматный мастер', 129.99)">Купить</button>
                 </div>
             </div>
+
+            <!-- Product 3 - Футболка -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23222'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='24' fill='%23ffd700' text-anchor='middle' dominant-baseline='middle'%3EФутболка Fischer%3C/text%3E%3C/svg%3E" alt="Футболка">
+                    <div class="price-tag">49.99 BYN</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Футболка "ФИШЕР"</h3>
+                    <p class="product-description">Хлопковая футболка с логотипом клуба и шахматной символикой</p>
+                    <button class="btn-buy" onclick="openPaymentModal('Футболка ФИШЕР', 49.99)">Купить</button>
+                </div>
+            </div>
+
+            <!-- Остальные товары (аналогично) -->
         </div>
-    </section>
+    </div>
+</section>
+
+<!-- Модальное окно оплаты с Stripe -->
+<div id="paymentModal" class="payment-modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closePaymentModal()">&times;</span>
+
+        <div id="paymentForm">
+            <h2 id="modalProductName">Оплата товара</h2>
+            <p id="modalProductPrice">Сумма: <span id="amountValue">89.99</span> BYN</p>
+
+            <div class="test-card-info">
+                <p><strong>Для теста используйте:</strong></p>
+                <p>Карта: <strong>4242 4242 4242 4242</strong></p>
+                <p>Срок: 12/34 | CVC: 123</p>
+            </div>
+
+            <form id="stripe-payment-form" class="payment-form">
+                <!-- Поле для ввода номера карты через Stripe Elements -->
+                <div>
+                    <label>Номер карты:</label>
+                    <div id="card-number-element" class="StripeElement"></div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label>Срок действия:</label>
+                        <div id="card-expiry-element" class="StripeElement"></div>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>CVC:</label>
+                        <div id="card-cvc-element" class="StripeElement"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Имя на карте:</label>
+                    <input type="text" id="cardholder-name" placeholder="IVAN IVANOV" required>
+                </div>
+
+                <!-- Отображение ошибок Stripe -->
+                <div id="card-errors" role="alert"></div>
+
+                <button type="submit" id="submit-button">
+                    <span id="button-text">Оплатить <span id="submitAmount">89.99</span> BYN</span>
+                    <span id="spinner" style="display:none;">Обработка...</span>
+                </button>
+            </form>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            <div style="font-size: 60px; color: #28a745; margin: 20px 0;">✓</div>
+            <h3>Оплата прошла успешно!</h3>
+            <p>Спасибо за покупку <span id="successProductName">товара</span></p>
+            <p>Сумма: <strong><span id="successAmount">89.99</span> BYN</strong></p>
+            <button onclick="closePaymentModal()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; margin-top: 20px; cursor: pointer;">
+                Закрыть
+            </button>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'main/js/shop.js' %}" defer></script>
+<!-- Подключаем Stripe.js -->
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+    // Инициализация Stripe с публичным ключом
+    // ВАЖНО: Замените 'pk_test_...' на ваш реальный публичный ключ Stripe
+    const stripe = Stripe('{{ STRIPE_PUBLIC_KEY|default:"pk_test_ваш_ключ" }}');
+    const elements = stripe.elements();
+
+    // Создаем стиль для Elements
+    const style = {
+        base: {
+            fontSize: '16px',
+            color: '#32325d',
+            '::placeholder': {
+                color: '#aab7c4'
+            }
+        },
+        invalid: {
+            color: '#fa755a',
+            iconColor: '#fa755a'
+        }
+    };
+
+    // Создаем элементы для ввода данных карты
+    const cardNumber = elements.create('cardNumber', { style: style });
+    const cardExpiry = elements.create('cardExpiry', { style: style });
+    const cardCvc = elements.create('cardCvc', { style: style });
+
+    // Вставляем элементы в DOM
+    cardNumber.mount('#card-number-element');
+    cardExpiry.mount('#card-expiry-element');
+    cardCvc.mount('#card-cvc-element');
+
+    // Переменные для хранения текущего товара
+    let currentProduct = '';
+    let currentPrice = 0;
+    let clientSecret = null;
+
+    // Функция открытия модального окна
+    function openPaymentModal(productName, price) {
+        currentProduct = productName;
+        currentPrice = price;
+
+        // Обновляем информацию в модальном окне
+        document.getElementById('modalProductName').textContent = `Оплата: ${productName}`;
+        document.getElementById('amountValue').textContent = price.toFixed(2);
+        document.getElementById('submitAmount').textContent = price.toFixed(2);
+        document.getElementById('successProductName').textContent = productName;
+        document.getElementById('successAmount').textContent = price.toFixed(2);
+
+        // Сбросить форму и ошибки
+        document.getElementById('paymentForm').style.display = 'block';
+        document.getElementById('successMessage').style.display = 'none';
+        document.getElementById('card-errors').textContent = '';
+
+        // Показать модальное окно
+        document.getElementById('paymentModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+
+        // Создаем Payment Intent на сервере и получаем clientSecret
+        createPaymentIntent(price, productName);
+    }
+
+    // Функция закрытия модального окна
+    function closePaymentModal() {
+        document.getElementById('paymentModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+
+        // Сбросить форму
+        document.getElementById('cardholder-name').value = '';
+        cardNumber.clear();
+        cardExpiry.clear();
+        cardCvc.clear();
+
+        // Сбросить кнопку
+        document.getElementById('submit-button').disabled = false;
+        document.getElementById('button-text').style.display = 'inline';
+        document.getElementById('spinner').style.display = 'none';
+    }
+
+    // Создание Payment Intent через AJAX запрос к вашему серверу
+    async function createPaymentIntent(amount, productName) {
+        try {
+            const response = await fetch('/payments/create-payment-intent/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    amount: amount,
+                    product_name: productName,
+                    currency: 'byn'
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.error) {
+                document.getElementById('card-errors').textContent = data.error;
+            } else {
+                clientSecret = data.client_secret;
+            }
+        } catch (error) {
+            console.error('Ошибка при создании Payment Intent:', error);
+            document.getElementById('card-errors').textContent = 'Не удалось инициализировать платеж. Попробуйте еще раз.';
+        }
+    }
+
+    // Обработка отправки формы
+    const form = document.getElementById('stripe-payment-form');
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        // Блокируем кнопку, чтобы избежать повторных нажатий
+        const submitButton = document.getElementById('submit-button');
+        submitButton.disabled = true;
+        document.getElementById('button-text').style.display = 'none';
+        document.getElementById('spinner').style.display = 'inline';
+
+        const cardholderName = document.getElementById('cardholder-name').value;
+
+        // Подтверждаем платеж с помощью Stripe
+        const { paymentIntent, error } = await stripe.confirmCardPayment(clientSecret, {
+            payment_method: {
+                card: cardNumber,
+                billing_details: {
+                    name: cardholderName,
+                }
+            }
+        });
+
+        if (error) {
+            // Показываем ошибку пользователю
+            document.getElementById('card-errors').textContent = error.message;
+            // Разблокируем кнопку
+            submitButton.disabled = false;
+            document.getElementById('button-text').style.display = 'inline';
+            document.getElementById('spinner').style.display = 'none';
+        } else {
+            // Платеж успешен
+            console.log('Платеж успешен:', paymentIntent);
+            // Показываем сообщение об успехе
+            document.getElementById('paymentForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            // Можно отправить информацию о успешном платеже на сервер
+            sendPaymentSuccessToServer(paymentIntent.id, currentProduct, currentPrice);
+        }
+    });
+
+    // Отправка информации об успешном платеже на сервер (опционально)
+    async function sendPaymentSuccessToServer(paymentIntentId, product, amount) {
+        try {
+            await fetch('/payments/payment-success/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    payment_intent_id: paymentIntentId,
+                    product: product,
+                    amount: amount
+                })
+            });
+        } catch (error) {
+            console.error('Ошибка при отправке данных на сервер:', error);
+        }
+    }
+
+    // Валидация в реальном времени
+    cardNumber.addEventListener('change', (event) => {
+        const displayError = document.getElementById('card-errors');
+        if (event.error) {
+            displayError.textContent = event.error.message;
+        } else {
+            displayError.textContent = '';
+        }
+    });
+
+    // Закрытие модального окна при клике вне его
+    window.onclick = function(event) {
+        const modal = document.getElementById('paymentModal');
+        if (event.target === modal) {
+            closePaymentModal();
+        }
+    }
+
+    // Функция для получения CSRF токена
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+</script>
 {% endblock %}

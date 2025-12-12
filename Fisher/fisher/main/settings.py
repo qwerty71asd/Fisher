@@ -47,18 +47,19 @@ SCHEDULE_DATA = {
     ],
     "offline": []
 }
-
-STRIPE_PUBLIC_KEY = 'pk_test_ваш_публичный_ключ'  # получите на stripe.com
-STRIPE_SECRET_KEY = 'sk_test_ваш_секретный_ключ'  # получите на stripe.com
+STRIPE_PUBLIC_KEY = 'pk_test_51SdYxMQz5QDq5aFaJrUZgU17LmPrlfPS30o5pRbvr4sxFeScO2c640V3m5YTE1qN62q0dTQN6gdtf8hXNdXKFV8I00wOrulX22'  # получите на stripe.com
+STRIPE_SECRET_KEY = 'sk_test_51SdYxMQz5QDq5aFafURRY29258Od9qDB0SQ6i29e525JUSCN8akIhgikvC8or2Uy85lqwRjt7NH4A7VJMRgMpHu000w07WRzHp'  # получите на stripe.com
 STRIPE_CURRENCY = 'byn'  # белорусские рубли
 
 # Для локальной разработки
 STRIPE_TEST_PUBLIC_KEY = STRIPE_PUBLIC_KEY
 STRIPE_TEST_SECRET_KEY = STRIPE_SECRET_KEY
 
+STRIPE_DEMO_MODE = True
+PAYMENT_SYSTEM = 'demo'
+
 # Если хотите принимать платежи в рублях
 STRIPE_CURRENCY = 'byn'
-
 
 # для корректного отображения времени записи в админке
 USE_TZ = True

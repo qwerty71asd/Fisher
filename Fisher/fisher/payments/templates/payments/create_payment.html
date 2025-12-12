@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Создание платежа</title>
+</head>
+<body>
+    <h1>Создание платежа</h1>
+
+    {% if error %}
+        <p style="color: red;">Ошибка: {{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div>
+            <label for="amount">Сумма (BYN):</label>
+            <input type="number" id="amount" name="amount" value="10" min="1" step="0.01" required>
+        </div>
+
+        <br>
+        <button type="submit">Оплатить</button>
+    </form>
+
+    <p>Используйте тестовую карту: 4242 4242 4242 4242</p>
+</body>
+</html>

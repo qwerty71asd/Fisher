@@ -1,63 +1,69 @@
 import stripe
+import json
 from django.conf import settings
-from django.shortcuts import render, redirect
+from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from django.http import JsonResponse, HttpResponse
 from django.contrib.auth.decorators import login_required
-from .models import Payment
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
 
+@csrf_exempt
 @login_required
-def create_payment(request):
-    """Создание платежа"""
+def create_payment_intent(request):
+    """Создание Payment Intent для Stripe"""
     if request.method == 'POST':
-        amount = float(request.POST.get('amount', 10.0))
-        amount_kopecks = int(amount * 100)  # конвертируем в копейки
-
         try:
-            # Создаем Payment Intent в Stripe
+            data = json.loads(request.body)
+            amount = data.get('amount', 1000)  # в копейках/центах
+            product_name = data.get('product_name', 'Товар')
+            currency = data.get('currency', 'byn')
+
+            # Конвертируем сумму в копейки (Stripe ожидает целое число)
+            amount_in_cents = int(float(amount) * 100)
+
+            # Создаем Payment Intent
             intent = stripe.PaymentIntent.create(
-                amount=amount_kopecks,
-                currency='byn',
-                metadata={'user_id': request.user.id},
+                amount=amount_in_cents,
+                currency=currency,
+                metadata={
+                    'user_id': request.user.id,
+                    'product_name': product_name
+                }
             )
 
-            # Сохраняем в нашей базе
-            payment = Payment.objects.create(
-                user=request.user,
-                stripe_payment_intent_id=intent.id,
-                amount=amount,
-                currency='byn',
-                status='pending',
-                description='Оплата товара'
-            )
-
-            return render(request, 'payments/checkout.html', {
+            return JsonResponse({
                 'client_secret': intent.client_secret,
-                'stripe_public_key': settings.STRIPE_PUBLIC_KEY,
-                'payment': payment,
+                'amount': amount_in_cents,
+                'currency': currency
             })
 
         except Exception as e:
-            return render(request, 'payments/create_payment.html', {'error': str(e)})
+            return JsonResponse({'error': str(e)}, status=400)
 
-    return render(request, 'payments/create_payment.html')
+    return JsonResponse({'error': 'Метод не разрешен'}, status=405)
 
 
 @csrf_exempt
-def stripe_webhook(request):
-    """Обработка вебхуков от Stripe"""
-    # Для учебного проекта оставим простую версию
-    return HttpResponse(status=200)
-
-
+@login_required
 def payment_success(request):
-    """Страница успешной оплаты"""
-    return render(request, 'payments/success.html')
+    """Обработка успешного платежа (сохранение в БД)"""
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            payment_intent_id = data.get('payment_intent_id')
+            product = data.get('product')
+            amount = data.get('amount')
 
+            # Здесь можно сохранить информацию о платеже в вашу базу данных
+            # Например, создать объект Payment в вашей модели
 
-def payment_cancel(request):
-    """Страница отмены оплаты"""
-    return render(request, 'payments/cancel.html')
+            # Для примера, просто логируем
+            print(f"Платеж успешен: {payment_intent_id}, Товар: {product}, Сумма: {amount}")
+
+            return JsonResponse({'status': 'success'})
+
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=400)
+
+    return JsonResponse({'error': 'Метод не разрешен'}, status=405)
