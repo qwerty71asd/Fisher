@@ -9,7 +9,7 @@ stripe.api_key = settings.STRIPE_SECRET_KEY
 
 
 @csrf_exempt
-@login_required
+# @login_required
 def create_payment_intent(request):
     """Создание Payment Intent для Stripe"""
     if request.method == 'POST':
